@@ -32,7 +32,6 @@
     "**/*.tsx"
   ],
   "exclude": [
-    "node_modules",
-    "extra"
+    "node_modules"
   ]
 }
