@@ -1,0 +1,29 @@
+.owner-guide {background:var(--ink)}
+:is(.owner-studio,.owner-guide) {
+  .invite {display:inline-flex;gap:1.6em;align-items:center;background:var(--ink);color:var(--paper);padding:.85em 1.55em;border-radius:3em;font-weight:650;margin-top:1.7em}
+  .invite span {font-size:1.2em;line-height:1}
+  dialog {width:min(90vw,430px);border:none;background:var(--paper);color:var(--ink);padding:28px;border-radius:22px;font-size:15px}
+  dialog::backdrop {background:#041c17aa}
+  dialog h3 {font-size:38px;margin:12px 0}
+  .dismiss {position:absolute;right:18px;top:12px;font-size:28px}
+  dialog label,dialog output {display:block;margin-top:14px;font-weight:600}
+  dialog input,dialog select {display:block;width:100%;padding:10px;border:1px solid #103a3044;background:white;border-radius:8px;font:inherit;color:inherit;margin-top:5px}
+  dialog p {font-size:13px;margin-top:10px}
+}
+:is(.owner-studio,.owner-guide) .field {
+  grid-template-columns:48% 46%;
+  .print {order:-1;rotate:-2deg}
+  h2 {margin-top:0}
+  .reason:has(+ .invite) {border-bottom:1px solid #ffffff44}
+  .reason:hover {filter:none;text-decoration:none}
+  .invite {background:var(--gold);color:var(--ink)}
+  dialog .invite {background:var(--ink);color:var(--paper)}
+}
+@media(max-width:760px) and (orientation:portrait){
+  :is(.owner-studio .full,.owner-guide .landing-guide) .field {grid-template-columns:1fr;gap:24px}
+  :is(.owner-studio .full,.owner-guide .landing-guide) .field .print {order:0;rotate:-1deg}
+  :is(.owner-studio .full,.owner-guide .landing-guide) .field h2 {font-size:10cqw}
+}
+@media(max-width:760px) and (orientation:portrait){
+  .owner-guide .invite {margin-top:1em}
+}

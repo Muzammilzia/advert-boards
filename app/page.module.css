@@ -1,0 +1,207 @@
+.guide {
+  --inset: min(6dvh, clamp(52px, 6vw, 96px));
+  --gap: min(4dvh, clamp(28px, 3vw, 48px));
+  --title-size: min(10dvh, clamp(48px, 6.4vw, 100px));
+  --video-height: calc(100dvh - 2 * var(--inset) - var(--gap) - 1.05 * var(--title-size));
+  padding: var(--inset) 5vw;
+  background: var(--paper);
+  text-align: center;
+}
+
+.guide .heading {
+  margin: 0 0 var(--gap);
+  font-size: var(--title-size);
+  line-height: 1.05;
+}
+
+.video {
+  display: grid;
+  place-items: center;
+  max-width: min(1040px, calc(var(--video-height) * 16 / 9));
+  aspect-ratio: 16 / 9;
+  margin: auto;
+  border-radius: clamp(40px, 7vw, 104px) 14px;
+  background:
+    linear-gradient(#103a305c, #103a3099),
+    var(--ink) url("/roam.webp") center / cover;
+}
+
+.video span {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 0.85em 1.45em;
+  border-radius: 99px;
+  background: var(--gold);
+  color: var(--ink);
+  font-size: clamp(14px, 1.2vw, 18px);
+  font-weight: 600;
+}
+
+.faq {
+  width: min(90%, 960px);
+  margin: auto;
+  padding: clamp(48px, 7vw, 112px) 0;
+}
+
+.faq h2 {
+  font-size: clamp(42px, 5.6vw, 82px);
+  line-height: 1.04;
+  text-align: center;
+  text-wrap: balance;
+  margin-bottom: .75em;
+}
+
+.faq details {
+  border-top: 1px solid #103a3040;
+}
+
+.faq details:last-child {
+  border-bottom: 1px solid #103a3040;
+}
+
+.faq summary {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1em;
+  padding: 1em 0;
+  list-style: none;
+  cursor: pointer;
+  font-weight: 550;
+  letter-spacing: -.025em;
+  font-size: clamp(16px, 1.55vw, 23px);
+}
+
+.faq summary::-webkit-details-marker { display: none }
+
+.faq summary::after {
+  content: "+";
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 1.5em;
+  aspect-ratio: 1;
+  font-size: 1.15em; font-weight: 400; line-height: 1;
+  background: var(--sage);
+  border-radius: 50%;
+}
+
+.faq details[open] summary::after {
+  content: "−";
+  background: var(--gold);
+}
+
+.faq summary:hover::after { background: var(--gold) }
+
+.faq p {
+  max-width: 68ch;
+  padding: 0 1em 1.5em 0;
+  line-height: 1.6;
+  color: #36574c;
+}
+
+.faq p a, .footer a:hover {
+  text-decoration: underline;
+  text-underline-offset: .22em;
+}
+
+.cta {
+  padding: clamp(48px, 7vw, 120px) 5vw;
+  text-align: center;
+  background: var(--paper);
+  color: var(--ink);
+  text-wrap: balance;
+}
+
+.cta h2 {
+  font-size: clamp(48px, 8.1vw, 138px);
+  line-height: 1.02;
+}
+
+.cta p {
+  margin: 20px auto 30px;
+  font-size: clamp(16px, 1.45vw, 22px);
+}
+
+.cta > div {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px;
+}
+
+.cta button {
+  padding: .85em 1.65em;
+  font-size: clamp(14px, 1.15vw, 18px);
+  font-weight: 650;
+  border-radius: 99px;
+  border: 1.5px solid var(--ink);
+}
+
+.cta button:first-child {
+  background: var(--ink);
+  color: var(--paper);
+}
+
+.cta button:hover {
+  background: var(--action);
+  border-color: var(--action);
+  color: white;
+  text-decoration: none;
+}
+
+.cta .help {
+  margin: 22px 0 0;
+  font-size: clamp(14px, 1vw, 16px);
+  color: #456359;
+}
+
+.help a {
+  display: inline-block;
+  padding: .4em .15em;
+  color: var(--ink);
+  font-weight: 650;
+  text-decoration: underline;
+  text-underline-offset: .22em;
+}
+
+.help a:hover { color: var(--action); text-decoration-thickness: 2px }
+
+@media (max-width: 540px) {
+  .cta > div { flex-direction: column; align-items: center }
+  .cta button { width: 100%; max-width: 240px }
+}
+
+.footer {
+  --accent: var(--gold);
+  background: var(--ink);
+  color: var(--paper);
+  padding: clamp(32px, 4vw, 64px) 5vw 24px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 28px;
+  font-size: clamp(14px, 1.1vw, 17px);
+}
+
+.footer > a [data-brand] { font-size: clamp(22px, 2.2vw, 34px) }
+.footer > a { display: flex }
+.footer nav { display: flex; flex-wrap: wrap; gap: 16px 2.4vw }
+.footer > div {
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-top: 1px solid #f5faef40;
+  padding-top: 22px;
+  font-size: .92em;
+  color: var(--sage);
+}
+.footer > div a { color: var(--paper) }
+.footer > div a span { color: var(--gold); margin-left: .35em }
+
+@media (max-width: 640px) {
+  .footer nav { display: grid; width: 100%; grid-template-columns: 1fr 1fr; gap: 16px 12px }
+}

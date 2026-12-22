@@ -1,0 +1,49 @@
+.landing { background:var(--ink) }
+.frame { container-type:inline-size; max-width:195dvh; margin:auto }
+.panels {
+  --offset:0px;
+  height:51cqw;
+  padding:4cqw 5cqw;
+  overflow:hidden;
+  font-size:1.4cqw;
+}
+.panels[data-preview=true] { --offset:58px }
+.panels header { display:flex; align-items:center; justify-content:space-between }
+.panels header h2 { margin:0; font:italic 400 6.4cqw/1 Georgia,serif; letter-spacing:-.055em }
+.rail img { display:block; width:100%; height:100%; object-fit:cover }
+.rail button:hover { text-decoration:none; filter:none }
+.rail button:focus-visible { outline:3px solid var(--gold); outline-offset:2px }
+  .panels {background:var(--ink);color:var(--paper)}
+  .panels header span {font:1.3cqw monospace;letter-spacing:.1em;color:var(--sage)}
+  .rail {display:flex;gap:1.2cqw;height:33cqw;margin-top:3cqw}
+  .rail button {flex:1;position:relative;isolation:isolate;overflow:hidden;border-radius:1.6cqw;text-align:left;display:flex;flex-direction:column;justify-content:end;align-items:start;padding:2cqw;min-width:0;transition:flex .4s ease}
+  .rail button[aria-pressed=true] {flex:4}
+  .rail img,.rail button::before {position:absolute;inset:0;z-index:-2}
+  .rail button::before {content:"";z-index:-1;background:linear-gradient(transparent 30%,#031d17ed)}
+  .number {position:absolute;left:1.5cqw;top:1.5cqw;background:var(--paper);color:var(--ink);border-radius:50%;display:grid;place-items:center;width:3.1cqw;aspect-ratio:1;font-size:1.1cqw;font-weight:650}
+  [aria-pressed=true] .number,.rail button:hover .number {background:var(--gold)}
+  .title {font:italic 3.9cqw/1 Georgia,serif;letter-spacing:-.04em}
+  [aria-pressed=false] .title {writing-mode:vertical-rl;rotate:180deg;font:600 1.6cqw "DM Sans Variable",sans-serif;letter-spacing:0}
+  .summary {margin-top:1cqw;font-size:1.27cqw;max-width:35cqw}
+
+@media (max-width:760px) and (orientation:portrait) {
+  .landing .panels, :global(.full) .panels {
+    height:auto;
+    padding:7cqw 5cqw;
+    font-size:15px;
+    & header h2 { font-size:10cqw }
+    & header span {display:none}
+    .rail {height:calc(100svh - var(--offset) - 30cqw);min-height:420px;flex-direction:column;gap:10px;margin-top:6cqw}
+    .rail button {border-radius:14px;flex:1;padding:0 16px;justify-content:center;min-height:0}
+    .rail button[aria-pressed=true] {flex:4;justify-content:end;padding-bottom:18px}
+    .rail button::before {background:linear-gradient(transparent,#031d17f5)}
+    .number {width:28px;font-size:11px;left:14px;top:14px}
+    .title {font-size:8cqw}
+    [aria-pressed=false] .number {top:50%;translate:0 -50%}
+    [aria-pressed=false] .title {writing-mode:horizontal-tb;rotate:none;font-size:17px;margin-left:40px}
+    .summary {max-width:none;font-size:14px;margin-top:8px}
+  }
+}
+@media (prefers-reduced-motion:reduce) {
+  .rail button { transition:none }
+}

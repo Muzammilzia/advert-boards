@@ -1,0 +1,50 @@
+.landing-guide {
+  container-type:inline-size;
+  max-width:195dvh;
+  margin:auto;
+}
+.landing-guide .field {
+  min-height:51cqw;
+  padding:4cqw 5cqw;
+  font-size:1.4cqw;
+  overflow:hidden;
+}
+.landing-guide .field button:hover {filter:none;text-decoration:none}
+.landing-guide .field small {font-size:.78em;font-weight:700;text-transform:uppercase;letter-spacing:.12em}
+.landing-guide .field img {display:block;width:100%;object-fit:cover}
+.landing-guide .field :is(h2,h3) {line-height:1;letter-spacing:-.055em}
+
+:is(.why-studio,.landing-guide,.owner-studio) {
+  .field {background:var(--ink);color:var(--paper);display:grid;grid-template-columns:46% 48%;gap:6%;align-items:center}
+  .field h2 {font-size:4.95cqw;margin-bottom:2.8cqw}
+  .reason {display:flex;align-items:center;width:100%;border-top:1px solid #ffffff44;gap:1.4em;padding:1.28cqw 0;font-size:1.75cqw}
+  .reason:last-child {border-bottom:1px solid #ffffff44}
+  .reason span:first-child {font: .68em monospace}
+  .reason span:last-child {margin-left:auto}
+  .reason:hover,.reason[aria-pressed=true] {color:var(--gold)}
+  .field.canvas {background:var(--paper);color:var(--ink)}
+  .canvas .reason {border-color:#103a3044}
+  .canvas .reason:is(:hover,[aria-pressed=true]) {color:#126049;font-weight:650}
+  .canvas .reason span:last-child {display:grid;place-items:center;width:1.45em;border-radius:50%}
+  .canvas .reason:is(:hover,[aria-pressed=true]) span:last-child {background:var(--gold);color:var(--ink)}
+  .canvas .print {background:white;box-shadow:0 1cqw 3cqw #103a3024}
+  .print {padding:1.1cqw;background:var(--paper);color:var(--ink);rotate:2deg;box-shadow:0 1cqw 3cqw #001c1844}
+  .print img {height:25cqw}
+  .print > div {padding:1.2cqw 1cqw}
+  .print h3 {font-size:2.8cqw;margin:.5cqw 0 .9cqw}
+  .print p {font-size:1.25cqw;min-height:3em}
+}
+@media(max-width:760px) and (orientation:portrait){
+  .landing-guide .field {min-height:auto;padding:7cqw 5cqw;font-size:15px}
+  .landing-guide .field h2 {font-size:10cqw}
+  :is(.why-studio .full,.landing-guide,.owner-studio .full) {
+    .field {grid-template-columns:1fr;gap:24px;align-content:center}
+    .field h2 {margin-bottom:18px}
+    .reason {font-size:16px;padding:10px 0}
+    .print {padding:10px;rotate:1deg}
+    .print img {height:min(43cqw,23svh)}
+    .print > div {padding:12px 6px}
+    .print h3 {font-size:6cqw;margin:5px 0 8px}
+    .print p {font-size:14px;min-height:4.35em}
+  }
+}
