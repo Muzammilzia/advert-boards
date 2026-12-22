@@ -1,0 +1,140 @@
+.page {
+  --ink: #103a30;
+  --sage: #cbe7d3;
+  --gold: #f4cc5a;
+  background: #f5faef;
+  color: var(--ink);
+  min-height: 100dvh;
+  padding: 0 5vw 30px;
+  font: 400 16px/1.45 "DM Sans Variable", sans-serif;
+}
+.page, .page * { box-sizing: border-box }
+.page header, .page main { max-width: 1180px; margin: auto }
+.page header, .toolbar, .profile, .panel li, .amount {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+}
+.page header { padding: 20px 0; border-bottom: 1px solid #103a3026 }
+.page a { color: inherit }
+.page header a { display: flex; text-decoration: none }
+.page header [data-brand] { font-size: clamp(18px, 2vw, 26px) }
+.profile { font-size: 15px; gap: 10px }
+.page small { display: block; font-size: 13px; color: #49685e }
+.profile > span {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  background: var(--sage);
+  border-radius: 50%;
+  font-weight: 700;
+}
+.toolbar { margin: 26px 0 18px }
+.toolbar > span { font-size: 13px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase }
+.toolbar a {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  font-weight: 600;
+  font-size: 14px;
+  text-decoration: none;
+  padding: 8px 16px;
+  border: 1px solid;
+  border-radius: 50px;
+}
+.toolbar a:hover { background: var(--sage) }
+.toolbar a span { font-size: 20px; line-height: 1 }
+.banner {
+  border-radius: 28px;
+  padding: clamp(28px, 3vw, 46px) 4%;
+  display: grid;
+  grid-template-columns: 64% 32%;
+  justify-content: space-between;
+  align-items: center;
+  color: #f5faef;
+  background: var(--ink);
+}
+.page h1, .page h2 {
+  margin: 0;
+  font: italic 400 clamp(44px, 4.65vw, 70px)/1.05 Georgia, serif;
+  letter-spacing: -.052em;
+  overflow-wrap: anywhere;
+}
+.banner img {
+  width: 100%;
+  aspect-ratio: 1.95;
+  object-fit: cover;
+  transform: rotate(3deg);
+  border: 8px solid white;
+  box-shadow: 0 6px 20px #061c1866;
+}
+.banner p { color: var(--sage); overflow-wrap: anywhere }
+.banner dl { display: flex; margin: 30px 0 0 }
+.banner dl div { display: flex; flex-direction: column-reverse; gap: 3px; padding: 0 5%; border-left: 1px solid #ffffff44 }
+.banner dl div:first-child { border: none; padding-left: 0 }
+.banner dl div:last-child { padding-right: 0 }
+.banner dt { font-size: 14px }
+.banner dd { color: var(--gold); font-size: 32px; font-weight: 650; line-height: 1.2; margin: 0 }
+.grid { display: grid; grid-template-columns: 1.15fr 1fr; gap: 24px; margin-top: 24px }
+.panel { padding: clamp(20px, 2.3vw, 36px); background: white; border: 1px solid #103a3022; border-radius: 24px; min-width: 0 }
+.panel h2 { font-size: clamp(30px, 2.8vw, 42px) }
+.panel ul { padding: 0; margin: 20px 0 0 }
+.panel li { padding: 13px 0; border-top: 1px solid #103a3020 }
+.panel li:last-child { padding-bottom: 0 }
+.panel li img { width: 16%; aspect-ratio: 1.6; object-fit: cover; border-radius: 9px }
+.panel li div { margin-right: auto }
+.panel li span { background: #f6f2e3; border-radius: 50px; padding: 5px 11px; font-size: 12px; font-weight: 650 }
+.panel li span[data-active=true] { background: #dcefe2 }
+.amount { font-size: clamp(22px, 2vw, 32px); font-weight: 650; margin: 18px 0 }
+.chart { display: flex; height: clamp(165px, 15vw, 202px); gap: 3% }
+.chart button {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  justify-content: end;
+  align-items: center;
+  gap: 9px;
+  background: transparent;
+  border: 0;
+  font: inherit;
+  font-size: 13px;
+  color: inherit;
+  padding: 0;
+  cursor: pointer;
+}
+.chart span { width: 90%; background: var(--sage); border-radius: 10px 10px 2px 2px }
+.chart button:hover span { background: var(--gold) }
+.chart button[aria-pressed=true] span { background: var(--ink) }
+.note { font-size: 13px; color: #49685e; margin-top: 20px }
+@media (max-width: 850px) {
+  .grid { grid-template-columns: 1fr; gap: 16px; margin-top: 16px }
+  .banner dl div { padding: 0 4% }
+}
+@media (max-width: 640px) {
+  .page header { flex-wrap: wrap; padding: 16px 0 }
+  .profile { font-size: 13px; gap: 6px }
+  .profile small { font-size: 11px }
+  .profile > span { width: 32px; height: 32px }
+  .toolbar { margin: 18px 0 14px }
+  .toolbar > span { font-size: 11px; max-width: 140px }
+  .toolbar a { font-size: 12px; padding: 10px; gap: 4px; flex: none }
+  .banner { display: block; padding: 24px 18px; border-radius: 20px }
+  .banner img { display: none }
+  .banner h1 { font-size: 40px }
+  .banner dl { margin-top: 22px; align-items: start }
+  .banner dl div { width: 33.33% }
+  .banner dt { font-size: 12px }
+  .banner dd { font-size: 26px }
+  .panel { padding: 18px }
+  .panel li { font-size: 14px; gap: 8px }
+  .panel li img { aspect-ratio: 1; width: 44px }
+  .panel small { font-size: 12px }
+  .panel li span { padding: 4px 7px; font-size: 11px }
+}
+@media (max-width: 380px) {
+  .profile > span { display: none }
+  .panel li img { display: none }
+}

@@ -1,0 +1,10 @@
+.brand {
+  display: inline-flex;
+  align-items: center;
+  white-space: nowrap;
+  gap: .24em;
+  font: 900 9.6cqw/1 "DM Sans Variable", sans-serif;
+  letter-spacing: -.065em;
+}
+.brand svg { width: 1.48em; height: 1.48em; flex: none }
+.brand > span { transform: skewX(-10deg) }

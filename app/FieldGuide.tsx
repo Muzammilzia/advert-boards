@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { benefits } from "./why-advert-boards-ideas/ideas";
+import { benefits } from "./benefits";
 import "./field-guide.css";
 
 type GuideProps = {

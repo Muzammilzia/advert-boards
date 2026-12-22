@@ -26,6 +26,12 @@
     var(--ink) url("/roam.webp") center / cover;
 }
 
+.video svg {
+  width: 1.25em;
+  height: 1.25em;
+  flex-shrink: 0;
+}
+
 .video span {
   display: inline-flex;
   align-items: center;

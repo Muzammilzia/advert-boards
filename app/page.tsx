@@ -1,16 +1,12 @@
 import "@fontsource-variable/dm-sans";
-import "./hero-ideas/heroes.css";
+import "./landing.css";
 import styles from "./page.module.css";
-import Hero from "./hero-ideas/Hero";
-import { ideas } from "./hero-ideas/ideas";
-import { Brand } from "./logo-ideas/Brand";
-import { logos } from "./logo-ideas/logos";
+import Hero from "./Hero";
+import { Brand } from "./Brand";
 import ListYourSpace from "./ListYourSpace";
 import CampaignCTA from "./CampaignCTA";
 import FieldGuide from "./FieldGuide";
 import AdvertisingFormats from "./AdvertisingFormats";
-
-const outLoud = logos.find(({ slug }) => slug === "out-loud")!;
 
 const questions = [
   {
@@ -43,10 +39,7 @@ export default function Home() {
       <main>
         <section className="landing-hero" aria-label="Outdoor advertising">
           <div className="landing-frame">
-            <Hero
-              index={ideas.findIndex(({ slug }) => slug === "street-prints")}
-              landingLogo={<Brand logo={outLoud} />}
-            />
+            <Hero />
           </div>
         </section>
         <section id="how-it-works" className={styles.guide} aria-labelledby="guide-title">
@@ -82,7 +75,7 @@ export default function Home() {
         <CampaignCTA />
       </main>
       <footer className={styles.footer}>
-        <a href="#top"><Brand logo={outLoud} /></a>
+        <a href="#top"><Brand /></a>
         <nav aria-label="Footer">
           <a href="#how-it-works">How it works</a>
           <a href="#advertising-formats">Advertising formats</a>

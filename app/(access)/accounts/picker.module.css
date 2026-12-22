@@ -1,0 +1,66 @@
+.picker { max-width: 700px }
+.picker ul { display: grid; gap: 14px; margin: 34px 0 24px; padding: 0; list-style: none }
+.picker li a {
+  display: flex;
+  align-items: center;
+  gap: clamp(14px, 2vw, 26px);
+  width: 100%;
+  text-decoration: none;
+  font-weight: 400;
+  text-align: left;
+  background: white;
+  border: 1px solid #103a3026;
+  border-radius: 22px;
+  padding: 10px 24px 10px 10px;
+  box-shadow: 0 4px 14px #103a3009;
+  transition: border-color .2s, box-shadow .2s;
+}
+.picker li a:hover, .picker li a:focus-visible {
+  text-decoration: none;
+  border-color: var(--green);
+  box-shadow: 0 8px 24px #103a301a;
+}
+.picker img {
+  width: 22%;
+  aspect-ratio: 1.52;
+  object-fit: cover;
+  border-radius: 13px;
+}
+.info { display: grid; text-align: left; gap: 4px; overflow-wrap: anywhere; min-width: 0 }
+.role { font-size: 12px; text-transform: uppercase; letter-spacing: .12em; font-weight: 700; color: var(--green) }
+.info strong { font: italic 400 clamp(24px, 2.45vw, 34px)/1.12 Georgia, serif; letter-spacing: -.045em }
+.current { font-size: 13px; font-weight: 600 }
+.current::before { content: ""; display: inline-block; background: #f4cc5a; width: 8px; height: 8px; border-radius: 50%; margin-right: 6px }
+.arrow {
+  margin-left: auto;
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  aspect-ratio: 1;
+  font-size: 22px;
+  border-radius: 50%;
+  background: var(--ink);
+  color: #f4cc5a;
+}
+.picker li a:hover .arrow { background: var(--green) }
+.picker .create {
+  display: inline-flex;
+  gap: 10px;
+  align-items: center;
+  padding: 12px 24px;
+  border: 1px solid var(--ink);
+  border-radius: 99px;
+  font-size: 15px;
+  text-decoration: none;
+}
+.picker .create:hover { background: #cbe7d3; text-decoration: none }
+.create span { font-size: 22px; line-height: 1 }
+@media (max-width: 540px) {
+  .picker ul { gap: 12px; margin-top: 24px }
+  .picker li a { padding: 8px 12px 8px 8px; gap: 12px; border-radius: 18px }
+  .picker img { width: 24%; aspect-ratio: .85 }
+  .role { font-size: 10px }
+  .info strong { font-size: 22px }
+  .arrow { width: 30px; font-size: 18px }
+}
