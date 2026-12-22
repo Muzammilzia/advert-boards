@@ -2,7 +2,9 @@
 
 import Link from "next/link";
 import { useEffect, useState } from "react";
-import { getAccounts, roles, selectAccount, type Account } from "../(access)/accounts/demo";
+import { getAccounts, selectAccount, type Account } from "../(access)/accounts/demo";
+import Workspace, { type View } from "./Workspace";
+import Icon, { type IconName } from "./Icon";
 import s from "./dashboard.module.css";
 
 type Summary = {
@@ -69,50 +71,56 @@ function Trend({ title, values }: { title: string; values: number[] }) {
 
 function Overview({ account }: { account: Account }) {
   const owner = account.type === "media-owner";
-  const role = roles[account.type];
+  const [view, setView] = useState<View>("overview");
   const details = account.details;
   const summary = examples[account.id];
-  const figures = summary?.figures ?? [
+  const figures: Summary["figures"] = summary?.figures ?? [
     [owner ? "Spaces managed" : "Spaces needed", details?.spaceCount ?? 0],
     [owner ? "Booked spaces" : "Active campaigns", 0],
     [owner ? "New requests" : "Pending quotes", 0],
   ];
 
-  return <>
-    <div className={s.toolbar}>
-      <span>{role.label} dashboard</span>
-      <Link href="/accounts"><span aria-hidden="true">⇄</span> Switch account</Link>
-    </div>
-    <section className={s.banner}>
-      <div>
-        <h1>{account.name}</h1>
-        {details && <p>{[details.city, details.companySize, ...details.formats].filter(Boolean).join(" · ")}</p>}
-        <dl>
-          {figures.map(([label, value]) => (
-            <div key={label}><dt>{label}</dt><dd>{value}</dd></div>
+  const icons: IconName[] = [owner ? "spaces" : "campaigns", "bookings", "inbox"];
+  const bookings = view === "bookings";
+  const rows = summary?.rows.filter(([, , status]) => !bookings || status === (owner ? "Booked" : "Live"));
+  const empty = bookings ? "No bookings yet." : owner
+    ? "No listings yet. Your spaces will appear here once you list them."
+    : "No campaigns yet. Your campaigns will appear here once you create them.";
+
+  return (
+    <Workspace account={account} view={view} onChange={setView}>
+      {details && <p className={s.details}>{[details.city, details.companySize, ...details.formats].filter(Boolean).join(" · ")}</p>}
+      {view === "overview" && (
+        <dl className={s.metrics}>
+          {figures.map(([label, value], i) => (
+            <div key={label}>
+              <dt><Icon name={icons[i]} />{label}</dt>
+              <dd>{value}</dd>
+            </div>
           ))}
         </dl>
+      )}
+      <div className={view === "overview" ? s.grid : undefined}>
+        {view !== "finance" && (
+          <section className={s.panel}>
+            <h2>{bookings ? (owner ? "Recently booked spaces" : "Campaigns with live bookings") :
+              (owner ? "Recent spaces" : "Recent campaigns")}</h2>
+            {rows?.length ? <ul>
+              {rows.map(([name, description, status, image]) => (
+                <li key={name}>
+                  <img src={"/" + image + ".webp"} alt="" />
+                  <div><strong>{name}</strong><small>{description}</small></div>
+                  <span data-active={status === "Booked" || status === "Live"}>{status}</span>
+                </li>
+              ))}
+            </ul> : <p>{empty}</p>}
+          </section>
+        )}
+        {(view === "overview" || view === "finance") &&
+          <Trend title={owner ? "Rental revenue" : "Campaign spend"} values={summary?.monthly ?? []} />}
       </div>
-      <img src={account.image ?? role.image} alt="" />
-    </section>
-    <div className={s.grid}>
-      <section className={s.panel}>
-        <h2>{owner ? "Recent spaces" : "Recent campaigns"}</h2>
-        {summary ? <ul>
-          {summary.rows.map(([name, description, status, image]) => (
-            <li key={name}>
-              <img src={"/" + image + ".webp"} alt="" />
-              <div><strong>{name}</strong><small>{description}</small></div>
-              <span data-active={status === "Booked" || status === "Live"}>{status}</span>
-            </li>
-          ))}
-        </ul> : <p>{owner ? "No listings yet. Your spaces will appear here once you list them." :
-          "No campaigns yet. Your campaigns will appear here once you create them."}</p>}
-      </section>
-      <Trend title={owner ? "Rental revenue" : "Campaign spend"} values={summary?.monthly ?? []} />
-    </div>
-    <p className={s.note}>{summary ? "Demo account · Sample activity and financial figures" : "Demo account · Saved in this browser tab only"}</p>
-  </>;
+    </Workspace>
+  );
 }
 
 export default function Dashboard({ accountId, role }: { accountId: string; role: Account["type"] }) {
@@ -123,7 +131,7 @@ export default function Dashboard({ accountId, role }: { accountId: string; role
     setAccount(match ?? null);
   }, [accountId, role]);
 
-  if (account === undefined) return <p role="status">Opening dashboard…</p>;
-  if (!account) return <p>This account is unavailable in this session. <Link href="/accounts">Choose an account</Link></p>;
+  if (account === undefined) return <p className={s.message} role="status">Opening dashboard…</p>;
+  if (!account) return <p className={s.message}>This account is unavailable in this session. <Link href="/accounts">Choose an account</Link></p>;
   return <Overview key={account.id} account={account} />;
 }
