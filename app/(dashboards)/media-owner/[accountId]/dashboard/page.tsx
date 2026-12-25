@@ -1,8 +1,5 @@
-import Dashboard from "../../../Dashboard";
+import OwnerView from "../../../OwnerView";
 
-export const metadata = { title: "Media Owner dashboard | Advert Boards" };
-
-export default async function Page({ params }: { params: Promise<{ accountId: string }> }) {
-  const { accountId } = await params;
-  return <Dashboard accountId={accountId} role="media-owner" />;
+export default function Page() {
+  return <OwnerView view="dashboard" />;
 }

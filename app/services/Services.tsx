@@ -9,8 +9,10 @@ import s from "./services.module.css";
 export default function Services() {
   const { base } = useMarket();
   return <div className={s.services}>
-    <h1>Brand activations</h1>
-    <p>Choose a service and tell us where, when and who you want to reach. We’ll plan the setup, staffing and delivery.</p>
+    {!base && <>
+      <h1>Brand activations</h1>
+      <p>Choose a service and tell us where, when and who you want to reach. We’ll plan the setup, staffing and delivery.</p>
+    </>}
     <div className={s.cards}>{services.map(service =>
       <Link key={service.slug} href={base + "/services/" + service.slug}>
         <Poster slug={service.slug} />

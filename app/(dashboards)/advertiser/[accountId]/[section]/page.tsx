@@ -3,6 +3,6 @@ import Manager from "../../../../market/Manager";
 
 export default async function Page({ params }: { params: Promise<{ section: string }> }) {
   const { section } = await params;
-  if (!["saved","bookings","quotes","payments","settings"].includes(section)) notFound();
+  if (!["saved","bookings","quotes","payments"].includes(section)) notFound();
   return <Manager section={section} />;
 }

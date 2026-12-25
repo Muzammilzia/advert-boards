@@ -7,37 +7,37 @@ import { roles, type Account } from "../(access)/accounts/demo";
 import Icon, { type IconName } from "./Icon";
 import s from "./dashboard.module.css";
 
-export type View = "overview" | "activity" | "bookings" | "finance";
+type Group = [string, [string, IconName, string][]];
+const overview: Group = ["Overview", [["dashboard", "overview", "Dashboard"]]];
+const team: Group = ["Team", [
+  ["employees", "employees", "Employees"],
+  ["roles-and-permissions", "roles", "Roles and Permissions"],
+]];
+const settings: [string, IconName, string] = ["settings", "settings", "Settings"];
 
-type Props = {
-  account: Account;
-  view?: View;
-  onChange?: (view: View) => void;
-  children: ReactNode;
-};
-
-const groups: [string, [string, IconName, string][]][] = [
-  ["Overview", [["dashboard", "overview", "Dashboard"]]],
+const advertiserGroups: Group[] = [
+  overview,
   ["Explore", [["spaces", "spaces", "Find Spaces"], ["services", "services", "Brand Activations"], ["saved", "saved", "Saved Items"]]],
   ["Manage", [["bookings", "bookings", "Bookings"], ["quotes", "inbox", "Quote Requests"]]],
-  ["Team", [["employees", "employees", "Employees"], ["roles-and-permissions", "roles", "Roles and Permissions"]]],
-  ["Account", [["payments", "income", "Payments"], ["settings", "settings", "Settings"]]],
+  team,
+  ["Account", [["payments", "income", "Payments"], settings]],
+];
+const ownerGroups: Group[] = [
+  overview,
+  ["Manage", [["spaces", "spaces", "My Spaces"], ["bookings", "bookings", "Bookings"]]],
+  team,
+  ["Account", [["revenue", "income", "Revenue"], settings]],
 ];
 
-export default function Workspace({ account, view, onChange, children }: Props) {
+export default function Workspace({ account, children }: { account: Account; children: ReactNode }) {
   const [collapsed, setCollapsed] = useState(false);
   const drawer = useRef<HTMLDialogElement>(null);
   const owner = account.type === "media-owner";
-  const base = "/advertiser/" + account.id;
+  const groups = owner ? ownerGroups : advertiserGroups;
+  const base = "/" + account.type + "/" + account.id;
   const pathname = usePathname();
   const section = pathname.split("/")[3];
   const title = groups.flatMap(([, links]) => links).find(([id]) => section === id)?.[2];
-  const items: [View, IconName, string][] = [
-    ["overview", "overview", "Overview"],
-    ["activity", "spaces", "My spaces"],
-    ["bookings", "bookings", "Bookings"],
-    ["finance", "income", "Revenue"],
-  ];
 
   function navigation(mobile: boolean) {
     const compact = !mobile && collapsed;
@@ -51,14 +51,7 @@ export default function Workspace({ account, view, onChange, children }: Props) 
             <Icon name={mobile ? "close" : compact ? "expand" : "collapse"} />
           </button>
         </div>
-        {owner ? <nav aria-label="Dashboard">
-          {items.map(([id, icon, label]) => (
-            <button key={id} title={label} aria-label={label} aria-current={id === view ? "page" : undefined}
-              onClick={() => { onChange?.(id); drawer.current?.close(); }}>
-              <Icon name={icon}/>{!compact && label}
-            </button>
-          ))}
-        </nav> : groups.map(([group, links]) =>
+        {groups.map(([group, links]) =>
           <nav key={group} aria-label={group}>
             {!compact && group !== "Overview" && <span className={s.group}>{group}</span>}
             {links.map(([id, icon, label]) =>
@@ -69,9 +62,6 @@ export default function Workspace({ account, view, onChange, children }: Props) 
             )}
           </nav>
         )}
-        {owner && <nav className={s.quickLinks} aria-label="Quick links">
-          <Link href="/spaces" title="Find Spaces" aria-label="Find Spaces"><Icon name="spaces" />{!compact && "Find Spaces"}</Link>
-        </nav>}
       </div>
     );
   }
@@ -104,16 +94,7 @@ export default function Workspace({ account, view, onChange, children }: Props) 
         onClick={event => { if (event.target === event.currentTarget) drawer.current?.close(); }}>
         {navigation(true)}
       </dialog>
-      <main>
-        {(owner || !["dashboard","spaces","services"].includes(section)) && <div className={s.heading}>
-          <div>
-            <small>{roles[account.type].label} dashboard</small>
-            <h1>{owner ? items.find(([id]) => id === view)?.[2] : title}</h1>
-          </div>
-          <span>Demo account</span>
-        </div>}
-        {children}
-      </main>
+      <main aria-label={title}>{children}</main>
     </div>
   </>;
 }

@@ -3,6 +3,7 @@
 import { createContext, useContext, useState } from "react";
 import type { Account } from "../(access)/accounts/demo";
 import type { Team } from "./team";
+import type { Listing } from "./inventory";
 
 export type Request = {
   item: string;
@@ -11,6 +12,7 @@ export type Request = {
   status: "Pending" | "Confirmed" | "Cancelled";
 };
 type Data = {
+  listings?: Listing[];
   team?: Team;
   saved: string[];
   requests: Request[];
@@ -26,19 +28,33 @@ const Market = createContext<Data & {
 export const useMarket = () => useContext(Market);
 
 export function MarketProvider({ account, children }: { account: Account; children: React.ReactNode }) {
-  const key = "advert-boards:market:" + account.id;
+  const key = "advert-boards:market:" + (account.type === "media-owner" ? "owner:" : "") + account.id;
   const [data, setData] = useState<Data>(() => {
     const stored = sessionStorage.getItem(key);
     if (stored) {
-      const { saved, requests, contact, team }: Data = JSON.parse(stored);
+      let data: Partial<Data>;
+      try {
+        data = JSON.parse(stored) ?? {};
+      } catch {
+        return empty;
+      }
+      const { team, listings } = data;
+      const saved = Array.isArray(data.saved) ? data.saved : [];
+      const contact = data.contact ?? "";
+      const requests = Array.isArray(data.requests)
+        ? data.requests.filter(request => typeof request?.item === "string")
+        : [];
       // Older tabs can contain campaign references in briefs and the default role.
-      for (const request of requests) delete request.fields.Campaign;
-      for (const role of team?.roles ?? []) {
+      for (const request of requests) {
+        if (!request.fields || typeof request.fields !== "object") request.fields = {};
+        delete request.fields.Campaign;
+      }
+      for (const role of Array.isArray(team?.roles) ? team.roles : []) {
         if (role.id === "manager" && role.name === "Campaign manager") role.name = "Bookings manager";
       }
-      return { saved, requests, contact, team };
+      return { saved, requests, contact, team, listings };
     }
-    if (account.id !== "2") return empty;
+    if (account.type !== "advertiser" || account.id !== "2") return empty;
     return {
       ...empty, contact: "demo@example.com",
       requests: ["/spaces/clifton","/spaces/gulberg"].map(item => ({
@@ -51,7 +67,7 @@ export function MarketProvider({ account, children }: { account: Account; childr
     sessionStorage.setItem(key, JSON.stringify(next));
     setData(next);
   }
-  return <Market.Provider value={{ ...data, base: "/advertiser/" + account.id, account, update }}>
+  return <Market.Provider value={{ ...data, base: "/" + account.type + "/" + account.id, account, update }}>
     {children}
   </Market.Provider>;
 }

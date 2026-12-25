@@ -1,8 +1,7 @@
 "use client";
 
-import Icon from "../../../Icon";
+import SummaryCards from "../../../SummaryCards";
 import { useMarket } from "../../../../market/Market";
-import s from "./summary.module.css";
 
 export default function Page() {
   const { requests } = useMarket();
@@ -23,13 +22,5 @@ export default function Page() {
     { name: "Brand activations", icon: "services", ...counts("/services/") },
   ] as const;
 
-  return <div className={s.cards}>
-    {cards.map(card => <section key={card.name}>
-      <h2><Icon name={card.icon} />{card.name}</h2>
-      <dl>
-        <div><dt>Active</dt><dd>{card.active}</dd></div>
-        <div><dt>Pending</dt><dd>{card.pending}</dd></div>
-      </dl>
-    </section>)}
-  </div>;
+  return <SummaryCards cards={cards} />;
 }
