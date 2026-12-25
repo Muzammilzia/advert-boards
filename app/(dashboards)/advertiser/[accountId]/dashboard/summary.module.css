@@ -1,0 +1,24 @@
+.cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 235px), 1fr));
+  gap: 18px;
+}
+.cards section {
+  background: white;
+  border: 1px solid #103a3020;
+  border-radius: 18px;
+  padding: 22px;
+}
+.cards h2, .cards dt {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}
+.cards h2 { margin: 0; font-size: 18px; letter-spacing: -.03em }
+.cards svg { background: var(--sage); width: 34px; height: 34px; padding: 7px; border-radius: 10px }
+.cards dl { display: grid; grid-template-columns: 1fr 1fr; margin: 22px 0 0 }
+.cards dl div + div { border-left: 1px solid #103a3020; padding-left: 18px }
+.cards dt { font-size: 13px; font-weight: 550; gap: 6px }
+.cards dt::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: #168252 }
+.cards div + div dt::before { background: var(--gold) }
+.cards dd { font-size: 34px; font-weight: 650; line-height: 1.1; margin: 7px 0 0 }

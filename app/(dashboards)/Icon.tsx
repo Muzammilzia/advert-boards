@@ -1,7 +1,11 @@
 const paths = {
+  employees: "M15 20v-2a6 5 0 0 0-12 0v2M9 3a4 4 0 1 0 0 8 4 4 0 1 0 0-8M16 4a3.5 3.5 0 0 1 0 7m1 3q5 0 5 6",
+  roles: "M12 2 3 6v5q0 7 9 11 9-4 9-11V6L12 2ZM8 12l3 3 5-6",
+  saved: "M6 3h12v18l-6-4-6 4z",
+  services: "M3 10l2-7h14l2 7q-3 4-6 0-3 4-6 0-3 4-6 0 M5 12v9h14v-9 M10 21v-6h4v6",
+  settings: "M3 7h4m4 0h10M3 17h10m4 0h4M7 5h4v4H7zM13 15h4v4h-4z",
   overview: "M3 3h7v7H3z M14 3h7v7h-7z M3 14h7v7H3z M14 14h7v7h-7z",
   spaces: "M2 4h20v13H2z M9 17v4m6-4v4M6 21h12 M5 13l4-4 4 4 3-3 3 3",
-  campaigns: "M3 9h5l12-5v15L8 14H3z M8 9v5m-3 0 2 7h4l-2-6",
   bookings: "M5 5h14q2 0 2 2v12q0 2-2 2H5q-2 0-2-2V7q0-2 2-2 M7 3v4m10-4v4M3 10h18 M9 15l2 2 4-4",
   income: "M4 3v17h17M8 15v-4m5 4V5m5 10V8",
   inbox: "M3 5h18v14H3z M3 6l9 7 9-7",

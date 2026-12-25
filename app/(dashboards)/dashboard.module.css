@@ -32,12 +32,23 @@
 .topbar .account { min-width:0; font-size:16px; letter-spacing:-.025em; gap:10px }
 .account img { width:31px; height:31px; object-fit:cover; border-radius:9px }
 .account strong { overflow:hidden; text-overflow:ellipsis; white-space:nowrap }
-.profile { gap:9px; margin-left:auto; font-size:13px; flex:none; line-height:1.3 }
+.topbar .profile { text-align:left; height:44px; gap:9px; margin-left:auto; font-size:13px; flex:none; line-height:1.3 }
 .profile small { font-size:12px }
-.profile > span {
+.profile > span:first-child {
   display:grid; place-items:center; width:33px; height:33px; border-radius:50%;
   background:var(--sage); font-weight:700; font-size:12px;
 }
+.topbar:has(:popover-open) .profile svg { transform:rotate(180deg) }
+.profileLinks {
+  position:fixed; inset:calc(var(--bar) - 2px) 16px auto auto; margin:0;
+  width:208px; padding:6px; background:white; color:var(--ink);
+  border:1px solid #103a3020; border-radius:14px; box-shadow:0 10px 32px #103a3026;
+}
+.profileLinks a {
+  display:flex; align-items:center; gap:12px; padding:11px 14px;
+  font-size:14px; font-weight:550; text-decoration:none; border-radius:9px;
+}
+.profileLinks a:hover,.profileLinks a:focus-visible { background:var(--paper) }
 .body { display:flex; min-height:calc(100dvh - var(--bar)) }
 .sidebar { position:sticky; top:var(--bar); align-self:flex-start; height:calc(100dvh - var(--bar)) }
 .navigation,.drawer { background:var(--ink); color:var(--paper) }
@@ -48,14 +59,14 @@
 .navTop { padding:0 6px 0 14px; color:var(--sage) }
 .navTop span,.heading small { font-size:11px; font-weight:700; letter-spacing:.12em; text-transform:uppercase }
 .navigation nav { display:grid; gap:5px }
-.navigation nav:last-child { margin-top:auto; padding-top:16px; border-top:1px solid #ffffff30 }
+.navigation .quickLinks { margin-top:auto; padding-top:10px; border-top:1px solid #ffffff30 }
 .navigation :is(a,button) {
   border-radius:10px; height:44px; padding:0 14px;
   font-size:14px; font-weight:550; text-decoration:none;
 }
 .navigation :is(a,button):hover { background:#ffffff17 }
 .navigation :is(a,button):focus-visible { outline:2px solid var(--gold) }
-.navigation button[aria-current] { color:var(--ink); background:var(--sage); font-weight:700 }
+.navigation :is(button,a)[aria-current] { color:var(--ink); background:var(--sage); font-weight:700 }
 .navTop button { width:34px; height:34px; justify-content:center }
 .navigation[data-compact=true] { width:72px }
 .navigation[data-compact=true] :is(.navTop,button,a) { justify-content:center; padding:0 }
@@ -121,9 +132,9 @@
 }
 @media(max-width:640px) {
   .topbar .account { font-size:14px }
-  .account img,.profile > span { display:none }
+  .account img,.profile > span:first-child { display:none }
   .account strong { white-space:normal; display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow-wrap:anywhere }
-  .profile { font-size:12px }
+  .topbar .profile { font-size:12px }
   .profile small,.heading > span { font-size:11px }
   .heading small { letter-spacing:.06em }
   .metrics,.grid { gap:10px }
@@ -141,3 +152,11 @@
 @media(max-width:380px) {
   .panel li img { display:none }
 }
+
+.group { color:var(--sage); font-size:10px; text-transform:uppercase; font-weight:700; letter-spacing:.14em; padding:1px 14px }
+.navigation { gap:12px; padding:12px }
+.navigation nav { gap:2px }
+.navigation nav :is(a,button) { height:37px }
+.navigation[data-compact=false]:has(a[href$="/roles-and-permissions"]) { width:min(264px, 92vw) }
+
+@media(max-width:540px){ .heading > span{display:none} }

@@ -15,7 +15,7 @@ export default function AccountForm({ type }: { type: Account["type"] }) {
     <div className={styles.setup}>
       <div className={styles.intro}>
         <span>{role.label}</span>
-        <h1>{owner ? "Tell us about your spaces" : "Tell us about your campaign"}</h1>
+        <h1>{owner ? "Tell us about your spaces" : "Tell us about your organisation"}</h1>
         <p>{owner ? "Set up your business profile before adding individual locations." :
           "Start with your organization and an estimate of how many placements you need."}</p>
         <img src={role.image} alt="" />

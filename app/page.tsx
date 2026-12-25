@@ -11,7 +11,7 @@ import AdvertisingFormats from "./AdvertisingFormats";
 const questions = [
   {
     question: "How do I find a space for my campaign?",
-    answer: <>Choose <a href="#top">Find Spaces</a> at the top of the page to compare sample locations, photos, sizes and monthly rates in Karachi, Lahore and Islamabad.</>,
+    answer: <>Open <a href="/spaces">Find Spaces</a> to compare sample locations, photos, sizes and monthly rates in Karachi, Lahore and Islamabad.</>,
   },
   {
     question: "What affects the price of a billboard?",
@@ -78,6 +78,7 @@ export default function Home() {
         <a href="#top"><Brand /></a>
         <nav aria-label="Footer">
           <a href="#how-it-works">How it works</a>
+          <a href="/services">Brand activations</a>
           <a href="#advertising-formats">Advertising formats</a>
           <a href="#why-advert-boards">Why Advert Boards?</a>
           <a href="#list-your-space">List your space</a>

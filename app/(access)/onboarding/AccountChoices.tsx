@@ -19,12 +19,12 @@ const accounts = [
     type: "advertiser",
     ...roles["advertiser"],
     heading: "I want to advertise",
-    description: "Discover spaces, compare prices and launch campaigns.",
+    description: "Book outdoor spaces and request brand activations.",
     benefits: [
       "Find spaces and compare prices",
       "Request and negotiate quotes",
       "Book spaces for your dates",
-      "Manage campaigns across locations",
+      "Track bookings and requests",
     ],
   },
 ] as const;

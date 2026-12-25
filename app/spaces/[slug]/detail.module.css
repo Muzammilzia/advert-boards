@@ -1,0 +1,59 @@
+.content .trail { display:flex; align-items:center; gap:10px; font-size:14px; margin-bottom:22px; flex-wrap:wrap }
+.trail span,.meta strong { background:#f4cc5a; border-radius:30px; padding:4px 12px; font-size:12px; font-weight:700 }
+.trail span { margin-left:auto }
+.trail a:hover,.content .info a,.related a:hover b { text-decoration:underline; text-underline-offset:4px }
+article.content h1 { font-size:clamp(38px,4.8vw,74px); margin-bottom:15px }
+.meta { margin-bottom:24px; line-height:1.9 }
+.meta strong { margin-right:12px }
+.layout { display:grid; grid-template-columns:minmax(0,1.8fr) minmax(370px,1fr); gap:0 3vw; align-items:start }
+.planner { grid-column:2; grid-row:1/3; position:sticky; top:calc(var(--bar, 0px) + 16px); padding:clamp(20px,2vw,32px); font-size:14px; background:white; border-radius:22px; border:1px solid var(--line); box-shadow:0 8px 30px #103a300b }
+.gallery img,.gallery video,.related img { width:100%; display:block; aspect-ratio:1.7; object-fit:cover; border-radius:20px }
+.gallery > div,.quick { display:flex; flex-wrap:wrap; gap:6px; margin:14px 0 8px }
+.content .gallery button:not(.zoom),.content .quick button { font-size:13px; font-weight:600; padding:8px 12px; border:1px solid var(--line); border-radius:30px }
+.content .gallery .zoom { display:block; width:100%; padding:0; cursor:zoom-in; background:transparent }
+.viewer { margin:auto; border:none; background:var(--paper); color:var(--ink); padding:12px; border-radius:24px; text-align:right }
+.viewer::backdrop { background:#06231ddd }
+.viewer img { aspect-ratio:auto; max-height:75dvh; object-fit:contain; margin-bottom:10px }
+.content button[aria-pressed=true],.content button:hover,.content .planner a { background:var(--ink); color:white }
+.gallery small,.planner p,.facts dt { color:#47665c }
+.content h2 { font:italic 400 clamp(30px,3vw,46px)/1.1 Georgia,serif; letter-spacing:-.045em; margin:40px 0 16px }
+.content .planner h2 { font-style:normal; font-family:inherit; font-weight:700; font-size:32px; margin:4px 0 }
+.planner p { margin:10px 0; font-size:13px }
+.planner p:last-child { margin-bottom:0 }
+.dates,.metrics { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px; margin:18px 0 }
+.dates label { font-weight:600; font-size:13px }
+.content .dates input { display:block; width:100%; padding:10px 6px; border:1px solid var(--line); border-radius:8px; margin-top:6px }
+.total { padding:15px 0; margin-top:16px; border-top:1px solid var(--line) }
+.total div { display:flex; justify-content:space-between; flex-wrap:wrap; gap:4px; margin:4px 0 }
+.total div:last-child { font-size:16px; margin-top:10px }
+.content .planner a { display:block; padding:13px; text-align:center; border-radius:30px; font-weight:650 }
+.content .planner a:hover { background:#195340 }
+.info { line-height:1.6; min-width:0 }
+.metrics { background:#e5efde; padding:22px; border-radius:16px; font-size:14px }
+.metrics b,.related b { display:block; font-size:clamp(18px,1.8vw,26px); letter-spacing:-.035em }
+.info details { border-bottom:1px solid var(--line) }
+.info summary { cursor:pointer; padding:18px 0; font-size:18px; font-weight:650; display:flex; justify-content:space-between }
+.info summary::after { content:"+" }
+.info details[open] summary::after { content:"−" }
+.facts { margin:0 0 16px; font-size:15px }
+.facts div { display:grid; grid-template-columns:2fr 3fr; gap:12px; padding:8px 0; border-top:1px solid var(--line) }
+.facts dd { margin:0; font-weight:550 }
+.bar { display:grid; grid-template-columns:110px 1fr 48px; gap:10px; align-items:center; text-transform:capitalize }
+.bar meter { width:100% }
+.related { display:grid; grid-template-columns:repeat(3,1fr); gap:24px; font-size:14px }
+.related img { margin-bottom:12px }
+@media(max-width:900px){
+  .layout,.related { grid-template-columns:minmax(0,1fr); gap:24px }
+  .planner { position:static; grid-area:auto }
+  .info h2:first-child { margin-top:10px }
+}
+@media(max-width:500px){
+  .content .trail { gap:6px; font-size:12px }
+  .metrics { padding:14px; font-size:12px }
+  .metrics b { font-size:16px }
+  .dates { grid-template-columns:1fr }
+  .facts { font-size:14px }
+  .content .quick button { padding:7px 9px }
+}
+
+@media(min-width:901px) and (max-width:1140px){.layout {grid-template-columns:minmax(0,1fr)} .planner{position:static;grid-area:auto;margin-top:20px}}

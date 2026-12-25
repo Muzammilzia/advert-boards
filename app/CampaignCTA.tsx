@@ -14,9 +14,7 @@ export default function CampaignCTA() {
       <h2 id="cta-title">Ready to own the street?</h2>
       <p>Find the right outdoor advertising space for your next campaign.</p>
       <div>
-        <button aria-haspopup="dialog" onClick={() => showDialog("marketplace-preview")}>
-          Explore Spaces
-        </button>
+        <Link href="/spaces">Explore Spaces</Link>
         <button aria-haspopup="dialog" onClick={() => showDialog("listing-preview")}>
           List Your Space
         </button>

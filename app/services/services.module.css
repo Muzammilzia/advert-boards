@@ -1,0 +1,28 @@
+.services {overflow-wrap:anywhere}
+.services > a {display:inline-block;font-weight:600;margin-bottom:22px}
+.services > p {max-width:620px;font-size:18px;margin:-6px 0 30px}
+.cards,.split {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(16px,2vw,32px)}
+.cards a,.form {background:white;overflow:hidden;border-radius:22px;border:1px solid #103a3024;box-shadow:0 6px 20px #103a3007}
+.cards a {display:flex;flex-direction:column}
+.cards a:hover {border-color:#103a3088}
+.poster {width:100%;display:block}
+.cards a > div,.form {padding:clamp(18px,2.2vw,34px)}
+.cards a > div {display:flex;flex-direction:column;flex:1}
+.services h2 {font:italic 400 clamp(30px,3vw,44px)/1.05 Georgia,serif;letter-spacing:-.045em;margin:0}
+.cards p {flex:1;margin-bottom:24px}
+.cards b {display:flex;align-items:center;justify-content:space-between;gap:10px}
+.cards span {display:grid;place-items:center;background:#cbe7d3;border-radius:50%;width:38px;height:38px;flex:none}
+.cards a:hover span {background:#f4cc5a}
+.split {align-items:start}
+.split .poster {border-radius:20px;margin-bottom:22px}
+.split ul {padding-left:20px;line-height:1.8}
+.form {display:grid;gap:16px;min-width:0}
+.form small {margin-top:-6px}
+.fields {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:15px}
+.form label {font-size:14px;font-weight:600;display:flex;flex-direction:column;justify-content:end;gap:5px;min-width:0}
+.services .form :is(input,select,textarea) {box-sizing:border-box;width:100%;min-width:0;background:white;padding:11px 10px;border:1px solid #103a3040;font-family:inherit;font-weight:400;font-size:15px;color:inherit;border-radius:10px;cursor:auto}
+.services .form button,.services .form a {background:var(--ink);color:white;text-align:center;padding:13px 18px;border-radius:32px;font-weight:600}
+.services .form button:hover {background:#22594a}
+@container (max-width:950px) { .split {grid-template-columns:minmax(0,1fr)} }
+@container (max-width:670px) { .cards {grid-template-columns:minmax(0,1fr)} }
+@container (max-width:475px) { .fields {grid-template-columns:minmax(0,1fr)} }

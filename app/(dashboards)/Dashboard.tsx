@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useEffect, useState } from "react";
 import { getAccounts, selectAccount, type Account } from "../(access)/accounts/demo";
+import { MarketProvider } from "../market/Market";
 import Workspace, { type View } from "./Workspace";
 import Icon, { type IconName } from "./Icon";
 import s from "./dashboard.module.css";
@@ -21,15 +22,6 @@ const examples: Record<string, Summary> = {
       ["Shahrah-e-Faisal", "Billboard · Karachi", "Booked", "roam"],
       ["Gulshan-e-Iqbal", "Bus shelter · Karachi", "Available", "zest"],
       ["Clifton Block 5", "Billboard · Karachi", "Booked", "fast-lane"],
-    ],
-  },
-  "2": {
-    figures: [["Active campaigns", 2], ["Booked spaces", 7], ["Pending quotes", 4]],
-    monthly: [120000, 180000, 135000, 230000, 210000, 320000],
-    rows: [
-      ["Mango on the move", "Karachi · 4 placements", "Live", "transit"],
-      ["Winter collection", "Lahore · 3 placements", "Live", "poster-club-c"],
-      ["New year launch", "Islamabad · 2 planned", "Draft", "tidal"],
     ],
   },
   "3": {
@@ -70,25 +62,22 @@ function Trend({ title, values }: { title: string; values: number[] }) {
 }
 
 function Overview({ account }: { account: Account }) {
-  const owner = account.type === "media-owner";
   const [view, setView] = useState<View>("overview");
   const details = account.details;
   const summary = examples[account.id];
   const figures: Summary["figures"] = summary?.figures ?? [
-    [owner ? "Spaces managed" : "Spaces needed", details?.spaceCount ?? 0],
-    [owner ? "Booked spaces" : "Active campaigns", 0],
-    [owner ? "New requests" : "Pending quotes", 0],
+    ["Spaces managed", details?.spaceCount ?? 0],
+    ["Booked spaces", 0],
+    ["New requests", 0],
   ];
 
-  const icons: IconName[] = [owner ? "spaces" : "campaigns", "bookings", "inbox"];
+  const icons: IconName[] = ["spaces", "bookings", "inbox"];
   const bookings = view === "bookings";
-  const rows = summary?.rows.filter(([, , status]) => !bookings || status === (owner ? "Booked" : "Live"));
-  const empty = bookings ? "No bookings yet." : owner
-    ? "No listings yet. Your spaces will appear here once you list them."
-    : "No campaigns yet. Your campaigns will appear here once you create them.";
+  const rows = summary?.rows.filter(([, , status]) => !bookings || status === "Booked");
+  const empty = bookings ? "No bookings yet." : "No listings yet. Your spaces will appear here once you list them.";
 
-  return (
-    <Workspace account={account} view={view} onChange={setView}>
+  const content = (
+    <>
       {details && <p className={s.details}>{[details.city, details.companySize, ...details.formats].filter(Boolean).join(" · ")}</p>}
       {view === "overview" && (
         <dl className={s.metrics}>
@@ -103,8 +92,7 @@ function Overview({ account }: { account: Account }) {
       <div className={view === "overview" ? s.grid : undefined}>
         {view !== "finance" && (
           <section className={s.panel}>
-            <h2>{bookings ? (owner ? "Recently booked spaces" : "Campaigns with live bookings") :
-              (owner ? "Recent spaces" : "Recent campaigns")}</h2>
+            <h2>{bookings ? "Recently booked spaces" : "Recent spaces"}</h2>
             {rows?.length ? <ul>
               {rows.map(([name, description, status, image]) => (
                 <li key={name}>
@@ -117,13 +105,14 @@ function Overview({ account }: { account: Account }) {
           </section>
         )}
         {(view === "overview" || view === "finance") &&
-          <Trend title={owner ? "Rental revenue" : "Campaign spend"} values={summary?.monthly ?? []} />}
+          <Trend title="Rental revenue" values={summary?.monthly ?? []} />}
       </div>
-    </Workspace>
+    </>
   );
+  return <Workspace account={account} view={view} onChange={setView}>{content}</Workspace>;
 }
 
-export default function Dashboard({ accountId, role }: { accountId: string; role: Account["type"] }) {
+export default function Dashboard({ accountId, role, children }: { children?: React.ReactNode; accountId: string; role: Account["type"] }) {
   const [account, setAccount] = useState<Account | null>();
   useEffect(() => {
     const match = getAccounts().find(item => item.id === accountId && item.type === role);
@@ -133,5 +122,10 @@ export default function Dashboard({ accountId, role }: { accountId: string; role
 
   if (account === undefined) return <p className={s.message} role="status">Opening dashboard…</p>;
   if (!account) return <p className={s.message}>This account is unavailable in this session. <Link href="/accounts">Choose an account</Link></p>;
+  if (role === "advertiser") return (
+    <MarketProvider key={account.id} account={account}>
+      <Workspace account={account}>{children}</Workspace>
+    </MarketProvider>
+  );
   return <Overview key={account.id} account={account} />;
 }
