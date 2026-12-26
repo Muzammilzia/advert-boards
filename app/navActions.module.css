@@ -1,0 +1,26 @@
+.links {
+  flex-wrap: wrap;
+  white-space: nowrap;
+}
+
+nav a.login {
+  justify-self: end;
+  white-space: nowrap;
+  padding: .55em 1.25em;
+  border-radius: 100px;
+  background: var(--action, var(--paper));
+  color: var(--login-color, white);
+}
+
+@media (max-width: 960px) {
+  nav a.login { padding: .48em .9em }
+}
+
+@media (max-width: 465px) {
+  nav[aria-label] div.links {
+    justify-content: center;
+    gap: 6px 5vw;
+    font-size: 12px;
+  }
+  .links a { min-width: 23%; text-align: center }
+}

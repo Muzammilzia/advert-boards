@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { Brand } from "./Brand";
+import NavActions from "./NavActions";
 import { spaces } from "./spaces/data";
 
 const postcards = ["shahrah-e-faisal", "gulberg", "blue-area"].map(slug => spaces.find(space => space.slug === slug)!);
@@ -9,13 +10,7 @@ export default function Hero() {
     <div className="concept street-prints">
       <nav className="landing-nav" aria-label="Main navigation">
         <Brand/>
-        <div>
-          <Link href="/spaces">Find Spaces</Link>
-          <Link href="/services">Activations</Link>
-          <a href="#how-it-works">How it works</a>
-          <Link href="/contact-us">Contact Us</Link>
-        </div>
-        <Link className="login" href="/auth/login">Log in</Link>
+        <NavActions />
       </nav>
       <div className="spread">
         <div className="spread-title">
